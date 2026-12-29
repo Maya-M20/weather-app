@@ -1,4 +1,3 @@
-
 export function getCurrentLocation() {
     return new Promise((resolve, reject) => {
         if (!navigator.geolocation) {

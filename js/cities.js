@@ -1,4 +1,3 @@
-
 const GEOCODING_API_URL = "https://geocoding-api.open-meteo.com/v1/search";
 
 export async function searchCities(query) {
@@ -8,7 +7,7 @@ export async function searchCities(query) {
         return [];
     }
 
-    const url = `${GEOCODING_API_URL}?name=${encodeURIComponent(cityName)}&count=5&language=ru&format=json`;
+    const url = `${GEOCODING_API_URL}?name=${encodeURIComponent(cityName)}&count=5&language=en&format=json`;
 
     try {
         const response = await fetch(url);

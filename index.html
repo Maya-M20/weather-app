@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,22 +14,30 @@
         <header class="header">
             <h1 class="logo">Weather App</h1>
 
-            <button class="refresh-button" id="refresh-button" type="button">Обновить</button>
+            <button class="refresh-button" id="refresh-button" type="button">
+                Refresh
+            </button>
         </header>
 
         <main class="main-content">
+
             <section class="weather-section">
 
                 <div class="section-header">
                     <div>
                         <p class="location-label" id="location-label">
-                            Текущее местоположение
+                            Current location
                         </p>
 
                         <h2 class="city-name" id="current-city">
-                            Погода сейчас
+                            Current weather
                         </h2>
                     </div>
+                </div>
+
+                <div class="weather-status" id="weather-status"
+                     role="status" aria-live="polite">
+                    Loading weather...
                 </div>
 
                 <div class="current-weather" id="current-weather">
@@ -38,24 +47,25 @@
                         <p class="temperature" id="temperature">--°</p>
 
                         <p class="weather-description" id="weather-description">
-                            Нет данных
+                            No data available
                         </p>
+
                     </div>
 
                     <div class="weather-details">
 
                         <div class="weather-detail">
-                            <span>Ощущается как</span>
+                            <span>Feels like</span>
                             <strong id="feels-like">--°</strong>
                         </div>
 
                         <div class="weather-detail">
-                            <span>Ветер</span>
-                            <strong id="wind-speed">-- км/ч</strong>
+                            <span>Wind</span>
+                            <strong id="wind-speed">-- km/h</strong>
                         </div>
 
                         <div class="weather-detail">
-                            <span>Влажность</span>
+                            <span>Humidity</span>
                             <strong id="humidity">--%</strong>
                         </div>
 
@@ -65,31 +75,27 @@
 
             </section>
 
-
             <section class="forecast-section">
 
-                <h2 class="section-title">Прогноз на 3 дня</h2>
+                <h2 class="section-title">3-Day Forecast</h2>
 
                 <div class="forecast-list" id="forecast-list">
-
-
                 </div>
 
             </section>
 
             <section class="cities-section">
 
-                <h2 class="section-title">Мои города</h2>
+                <h2 class="section-title">My Cities</h2>
 
                 <div class="cities-list" id="cities-list">
-
                 </div>
 
             </section>
 
             <section class="add-city-section">
 
-                <h2 class="section-title">Добавить город</h2>
+                <h2 class="section-title">Add a City</h2>
 
                 <form class="city-form" id="city-form">
 
@@ -99,11 +105,12 @@
                             type="text"
                             id="city-input"
                             name="city"
-                            placeholder="Введите название города"
+                            placeholder="Enter a city name"
                             autocomplete="off"
-                            aria-label="Название города"
+                            aria-label="City name"
                             aria-describedby="city-error"
                         >
+
                         <ul
                             class="city-suggestions"
                             id="city-suggestions"
@@ -115,7 +122,7 @@
                     </div>
 
                     <button type="submit" class="add-city-button">
-                        Добавить
+                        Add
                     </button>
 
                 </form>
@@ -131,6 +138,5 @@
         </footer>
 
     </div>
-    
 </body>
 </html>
