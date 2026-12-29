@@ -74,26 +74,36 @@ export function renderCitySuggestions(suggestions, onSelect) {
     suggestionsList.hidden = false;
 }
 
-export function renderCities(cities, selectedCity, onSelect) {
+export function renderCities(cities, selectedCity, onSelect, onDelete) {
     const citiesList = document.getElementById("cities-list");
-
     citiesList.innerHTML = "";
 
     cities.forEach(city => {
-        const button = document.createElement("button");
+        const cityContainer = document.createElement("div");
+        cityContainer.className = "city-item";
 
-        button.type = "button";
-        button.className = "city-button";
-        button.textContent = getCityLabel(city);
+        const cityButton = document.createElement("button");
+        cityButton.type = "button";
+        cityButton.className = "city-button";
+        cityButton.textContent = getCityLabel(city);
 
         if (selectedCity === getCityId(city)) {
-            button.classList.add("active");
+            cityButton.classList.add("active");
         }
 
-        button.addEventListener("click", () => {
-            onSelect(city);
-        });
+        cityButton.addEventListener("click", () => onSelect(city));
 
-        citiesList.appendChild(button);
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-city-button";
+        deleteButton.textContent = "×";
+        deleteButton.setAttribute("aria-label", `Delete ${getCityLabel(city)}`);
+
+        deleteButton.addEventListener("click", () => onDelete(city));
+
+        cityContainer.appendChild(cityButton);
+        cityContainer.appendChild(deleteButton);
+
+        citiesList.appendChild(cityContainer);
     });
 }

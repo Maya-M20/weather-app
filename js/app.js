@@ -145,16 +145,30 @@ function selectCity(city) {
     loadWeather(city);
 }
 
-function updateCitiesList() {
-    const allCities = [
-        appData.primaryCity,
-        ...appData.cities
-    ].filter(Boolean);
+function deleteCity(city) {
+    const cityId = getCityId(city);
 
+    appData.cities = appData.cities.filter(
+        item => getCityId(item) !== cityId
+    );
+
+    if (appData.selectedCity === cityId) {
+        appData.selectedCity = getCityId(appData.primaryCity);
+
+        loadWeather(appData.primaryCity);
+    }
+
+    saveData(appData);
+
+    updateCitiesList();
+}
+
+function updateCitiesList() {
     renderCities(
-        allCities,
+        appData.cities,
         appData.selectedCity,
-        selectCity
+        selectCity,
+        deleteCity
     );
 }
 
@@ -259,8 +273,6 @@ refreshButton.addEventListener("click", () => {
         loadWeather(city);
     }
 });
-
-
 
 async function initApp() {
     if (!appData.primaryCity) {
