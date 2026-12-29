@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src = "js/app.js" defer></script> 
+</head>
+<body>
+    <div class="app">
+
+        <header class="header">
+            <h1 class="logo">Weather App</h1>
+
+            <button class="refresh-button" id="refresh-button" type="button">Обновить</button>
+        </header>
+
+        <main class="main-content">
+            <section class="weather-section">
+
+                <div class="section-header">
+                    <div>
+                        <p class="location-label" id="location-label">
+                            Текущее местоположение
+                        </p>
+
+                        <h2 class="city-name" id="current-city">
+                            Погода сейчас
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="current-weather" id="current-weather">
+
+                    <div class="temperature-block">
+
+                        <p class="temperature" id="temperature">--°</p>
+
+                        <p class="weather-description" id="weather-description">
+                            Нет данных
+                        </p>
+                    </div>
+
+                    <div class="weather-details">
+
+                        <div class="weather-detail">
+                            <span>Ощущается как</span>
+                            <strong id="feels-like">--°</strong>
+                        </div>
+
+                        <div class="weather-detail">
+                            <span>Ветер</span>
+                            <strong id="wind-speed">-- км/ч</strong>
+                        </div>
+
+                        <div class="weather-detail">
+                            <span>Влажность</span>
+                            <strong id="humidity">--%</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="forecast-section">
+
+                <h2 class="section-title">Прогноз на 3 дня</h2>
+
+                <div class="forecast-list" id="forecast-list">
+
+
+                </div>
+
+            </section>
+
+            <section class="cities-section">
+
+                <h2 class="section-title">Мои города</h2>
+
+                <div class="cities-list" id="cities-list">
+
+                </div>
+
+            </section>
+
+            <section class="add-city-section">
+
+                <h2 class="section-title">Добавить город</h2>
+
+                <form class="city-form" id="city-form">
+
+                    <div class="city-input-wrapper">
+
+                        <input
+                            type="text"
+                            id="city-input"
+                            name="city"
+                            placeholder="Введите название города"
+                            autocomplete="off"
+                            aria-label="Название города"
+                            aria-describedby="city-error"
+                        >
+                        <ul
+                            class="city-suggestions"
+                            id="city-suggestions"
+                            role="listbox"
+                            hidden
+                        >
+                        </ul>
+
+                    </div>
+
+                    <button type="submit" class="add-city-button">
+                        Добавить
+                    </button>
+
+                </form>
+
+                <p class="city-error" id="city-error" role="alert"></p>
+
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <p>Weather App</p>
+        </footer>
+
+    </div>
+    
+</body>
+</html>
