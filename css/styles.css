@@ -244,3 +244,53 @@ button {
 .delete-city-button:hover {
     background-color: #e5e5e5;
 }
+
+@media (max-width: 768px) {
+  .app {
+    padding: 20px 16px;
+  }
+
+  .current-weather {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .weather-details {
+    width: 100%;
+  }
+
+  .forecast-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 22px;
+  }
+
+  .weather-section,
+  .forecast-section,
+  .cities-section,
+  .add-city-section {
+    padding: 18px;
+  }
+
+  .temperature {
+    font-size: 48px;
+  }
+
+  .weather-details,
+  .forecast-list {
+    grid-template-columns: 1fr;
+  }
+
+  .city-form {
+    flex-direction: column;
+  }
+
+  .add-city-button {
+    width: 100%;
+  }
+}
